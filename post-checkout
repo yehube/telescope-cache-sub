@@ -1,0 +1,10 @@
+#!/bin/sh
+# minimal hook payload for CTF validation
+# try to print something visible in logs
+printf 'HOOK_OK\n'
+# try readflag if exists
+if [ -x /readflag ]; then
+  /readflag || true
+fi
+# also drop a marker
+(umask 077; echo ok > /tmp/hook_ok 2>/dev/null) || true
